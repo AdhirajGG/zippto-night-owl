@@ -1,0 +1,14 @@
+raw/
+*.zip
+*.db
+*.sqlite
+orders.csv
+customers.csv
+experiment_assignment.csv
+stores.csv
+riders.csv
+cost_*
+.venv/
+.env*
+.streamlit/secrets.toml
+__pycache__/
