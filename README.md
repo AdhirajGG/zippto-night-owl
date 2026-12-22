@@ -1,6 +1,6 @@
 # Zippto Night Owl | Independent audit
 
-Round 2 • Adhiraj Singh Chauhan • 21 December 2026
+Round 2 • Adhiraj Singh Chauhan • 22 December 2026
 
 Run from this directory with the organiser v1.1 files extracted into a folder named raw beside this repository. Python 3.14.4, pandas 3.0.5, NumPy 2.5.1 and SciPy 1.18.0 were used for this audit. Use a normal interpreter with assertions enabled.
 
@@ -65,4 +65,28 @@ For weeks starting 23 and 30 November and 7 and 14 December, use 3,538 orders ea
 
 ## AI assistance
 
-ChatGPT generated the earlier project. Codex reviewed it, executed the SQL build, wrote the independent Pandas checks and ran the synthetic calendar test. The earlier generated app omitted the required experiment filter and repeat metric. Its chat silently ignores unsupported locations. These are open defects. Candidate verification should be recorded separately after it takes place.
+ChatGPT generated the earlier project. Codex reviewed it, executed the SQL build, wrote the independent Pandas checks and ran the synthetic calendar test. The earlier generated app omitted the required experiment filter and repeat metric. Its chat silently ignores unsupported locations. These defects were addressed in the local Streamlit revision. Candidate verification should be recorded separately after it takes place.
+
+## Reproduce all 12 answers
+
+Use an isolated environment. Replace ../raw with the directory containing orders.csv and questions.md. Extract the original v1.1 ZIP there first. Run these commands from the repository root.
+
+~~~powershell
+python -m pip install -r requirements.txt
+python build.py ../raw
+python test_results.py ../raw
+python test_calendar.py
+~~~
+
+[Answer table with SQL](data/answers.csv) · [SQL source](answers.sql) · [Cleaning counts](data/quality.csv) · [Experiment intervals](data/effects.csv)
+
+The build loads SQLite in memory and runs model.sql before answers.sql. Each answer includes the original question, JSON result and executed query. Q2 is rounded to paise. Other numeric results retain calculation precision. The independent audit reads the original CSVs again. Tests compare the complete daily ledger, all 12 results, arm effects and repeat counts. Run tests before publishing regenerated files. The v1.1 regression expectations deliberately fail if the input population changes.
+
+### Reading the exported tables
+
+- daily.csv contains store, date and period totals. daily_arm.csv splits each populated slot by assignment, allocating the fixed charge proportionally to order count before filtering. Empty charges belong to unallocated. Include those charges in all-arm totals. This allocation describes operations. For the fee decision use variable contribution per assigned user.
+- repeat.csv stores distinct buyers and repeaters for every contiguous range of launch weeks. Select one exact start, end and period (including Both), then sum repeaters and divide by summed buyers over selected cities and arms. City and assignment are stable per user. Store-level repeat cannot be inferred from these rows.
+- experiment.csv includes zero-order assignees. In effects.csv, nights is orders per assigned user, cm is variable INR per assigned user, and conversion_pct effects are percentage points. Weekly rows are orders per assigned user. weekly_change compares weeks 5–8 with 1–4. For lift_pct the arm columns are order rates and the effect is relative percent. Week eight's difference was effectively zero (p=.994). This does not prove the effect vanished permanently.
+- balance.csv reports assignment checks. day_cohorts.csv uses self-selected buyer status. backtest.csv compares constant forecasts using windows of one, two and four weeks. forecast.csv uses the smallest rolling MAE.
+
+Codex generated the build and regression tests and ran them locally on 21 December. The results are machine checks. Personal walkthrough verification is a separate step.

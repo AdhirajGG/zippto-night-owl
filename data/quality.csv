@@ -1,0 +1,2 @@
+raw_rows,raw_city_fixes,raw_utc,raw_band_changes,duplicates,unique_events,tests_after_dedup,cancellations_after_tests,credited_parents,delivered,launch_orders,empty_nights
+340249,102359,102224,17710,3702,336547,900,8661,10005,316981,173726,0

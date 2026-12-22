@@ -1,0 +1,4 @@
+window,rolling_mae,holdout_mae,weekly_forecast
+1,55.0,32.0,3538.0
+2,77.5,105.5,3552.5
+4,89.125,195.75,3570.0

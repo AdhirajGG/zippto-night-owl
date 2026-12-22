@@ -1,0 +1,27 @@
+id,question,answer,sql
+1,How many **delivered orders** are there after cleaning (all 16 weeks)?,"[{""delivered"": 316981}]","-- Q1
+SELECT count(*) delivered FROM delivered;"
+2,What is the **net GMV** (GMV minus refunds) by city since launch? Rank the cities.,"[{""market"": ""Bengaluru"", ""net_gmv"": 32123771.74}, {""market"": ""Mumbai"", ""net_gmv"": 29164027.49}, {""market"": ""Gurugram"", ""net_gmv"": 17017372.66}, {""market"": ""Hyderabad"", ""net_gmv"": 16815852.52}]","-- Q2
+SELECT market,round(sum(gmv-refund),2) net_gmv FROM launch GROUP BY market ORDER BY net_gmv DESC;"
+3,What **share of orders** since launch are night orders (%)?,"[{""night_pct"": 16.890390615106547}]","-- Q3
+SELECT 100.0*avg(period='Night') night_pct FROM launch;"
+4,What is the **average order value** (GMV) of night orders and of day orders since launch?,"[{""period"": ""Day"", ""aov"": 575.3007707278558}, {""period"": ""Night"", ""aov"": 475.07597246361996}]","-- Q4
+SELECT period,avg(gmv) aov FROM launch GROUP BY period;"
+5,What is the **on-time %** (delivered within the promised minutes) for night and for day orders since launch?,"[{""period"": ""Day"", ""on_time_pct"": 66.58401612378188}, {""period"": ""Night"", ""on_time_pct"": 80.31216985311659}]","-- Q5
+SELECT period,100.0*avg(timely) on_time_pct FROM launch GROUP BY period;"
+6,"What is the **contribution margin per order** for night and for day orders since launch (net revenue after discounts, minus rider cost, packaging and night store cost, including store-nights with no orders)?","[{""period"": ""Day"", ""cm_each"": 97.17427785265578}, {""period"": ""Night"", ""cm_each"": -21.521774515216578}]","-- Q6
+SELECT period,sum(cm)/sum(n) cm_each FROM daily GROUP BY period;"
+7,Which **city** has the most negative contribution margin per night order?,"[{""city"": ""Hyderabad"", ""cm_each"": -52.14308919185932}]","-- Q7
+SELECT city,sum(cm)/sum(n) cm_each FROM daily WHERE period='Night' GROUP BY city ORDER BY cm_each LIMIT 1;"
+8,"What is the **night repeat rate**: of customers with at least one night order since launch, what % placed 2 or more?","[{""repeat_pct"": 85.71587867975022}]","-- Q8
+SELECT 100.0*avg(nights>=2) repeat_pct FROM users WHERE nights>0;"
+9,What is the **refund rate** (refunded GMV as % of GMV) for night and for day orders since launch?,"[{""period"": ""Day"", ""refund_pct"": 1.8103980846462953}, {""period"": ""Night"", ""refund_pct"": 2.718752410706824}]","-- Q9
+SELECT period,100.0*sum(refund)/sum(gmv) refund_pct FROM launch GROUP BY period;"
+10,How many **duplicate order rows** did you remove?,"[{""removed"": 3702}]","-- Q10
+SELECT count(*)-count(DISTINCT order_id) removed FROM orders;"
+11,How many **raw rows** have timestamps stamped in UTC?,"[{""utc"": 102224}]","-- Q11
+SELECT count(*) utc FROM orders WHERE created_at LIKE '%Z';"
+12,"Experiment: how many **night orders per assigned user** did the free-delivery group and the control group place since launch, and what is the % lift?","[{""f"": 0.74670584889563, ""c"": 0.6501291742416994, ""lift_pct"": 14.854997818945147}]","-- Q12
+WITH m AS (SELECT avg(CASE WHEN arm='free_delivery' THEN nights END) f,
+ avg(CASE WHEN arm='control' THEN nights END) c FROM users)
+SELECT f,c,100*(f/c-1) lift_pct FROM m;"
