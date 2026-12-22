@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#234E70"
+backgroundColor = "#F5F6F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#252A34"
+borderColor = "#E2E5EA"
+baseRadius = "4px"
+buttonRadius = "4px"
+showWidgetBorder = true
+font = "sans"
+
+[browser]
+gatherUsageStats = false

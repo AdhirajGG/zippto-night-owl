@@ -8,7 +8,7 @@ The launch period covers 28 September–22 November 2026. Night runs from midnig
 
 [One-page CFO memo](CFO-memo.pdf) · [Full report](report.pdf) · [12 answers with SQL](data/answers.csv)
 
-The Streamlit dashboard runs locally using the included aggregates. The dashboard source and public deployment are pending publication.
+The Streamlit dashboard runs locally using the included aggregates. See the [dashboard guide](DASHBOARD.md) for filters and deployment instructions.
 
 ## Key findings
 
@@ -82,13 +82,13 @@ The frequency advantage narrowed in weeks 5–8. Shared rider capacity and chang
 |---|---|
 | [build.py](build.py), [model.sql](model.sql), [answers.sql](answers.sql) | Build the ledger and execute the 12 queries |
 | [data/](data/) | Aggregate results used by the dashboard |
-| `app.py`, `.streamlit/config.toml` | Dashboard and theme |
+| [app.py](app.py), [.streamlit/config.toml](.streamlit/config.toml) | Dashboard and theme |
 | [audit.py](audit.py), [test_results.py](test_results.py) | Independent pandas calculations and reconciliation |
-| [test_calendar.py](test_calendar.py), `test_app.py` | Store costs, filters, drill-down and chat tests |
+| [test_calendar.py](test_calendar.py), [test_app.py](test_app.py) | Store costs, filters, drill-down and chat tests |
 
 ## Installation and reproduction
 
-Run from the repository root in an activated virtual environment. Tested with Python 3.14. The dashboard commands require the forthcoming app files and dashboard dependencies. The analysis can run independently.
+Run from the repository root in an activated virtual environment. Tested with Python 3.14. The dashboard needs no raw files or API keys.
 
 ~~~sh
 python -m pip install -r requirements.txt
