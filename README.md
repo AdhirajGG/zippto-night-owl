@@ -6,9 +6,9 @@ The launch period covers 28 September–22 November 2026. Night runs from midnig
 
 ## Dashboard and report
 
-[One-page CFO memo](CFO-memo.pdf) · [Full report](report.pdf) · [12 answers with SQL](data/answers.csv)
+[Live dashboard](https://zippto-night-owl-adhiraj.streamlit.app/) · [One-page CFO memo](CFO-memo.pdf) · [Full report](report.pdf) · [12 answers with SQL](data/answers.csv)
 
-The Streamlit dashboard runs locally using the included aggregates. See the [dashboard guide](DASHBOARD.md) for filters and deployment instructions.
+The dashboard opens without sign-in. Filter by city, hour band, experiment group and launch week, then drill down to individual stores. The [dashboard guide](DASHBOARD.md) explains which views use the full study population.
 
 ## Key findings
 
@@ -130,5 +130,4 @@ The initial dashboard omitted repeat-rate calculations and the experiment group 
 ## Author
 
 **Adhiraj Singh Chauhan**<br>
-B.Tech Computer Science and Engineering, IIIT Ranchi<br>
 India AI Open 2026 — Data Analyst, Round 2
